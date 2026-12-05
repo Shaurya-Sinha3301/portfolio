@@ -51,6 +51,22 @@ function AboutContent() {
 function ProjectsContent() {
   const projects = [
     {
+      title: "Merydian",
+      description: "Group travel planning for multiple families, combining a constraint solver with AI-powered feedback to build and adapt itineraries around budgets, pace, and interests.",
+      tech: ["React", "FastAPI", "PostgreSQL", "Redis", "OR-Tools"],
+      status: "Featured",
+      githubUrl: "https://github.com/Shaurya-Sinha3301/Merydian",
+      demoUrl: "https://merydian-eta.vercel.app",
+    },
+    {
+      title: "InvoiceGuard",
+      description: "An approval-gated platform for invoices and expense claims, combining AI document extraction with rule-based checks, human review, and an auditable decision trail.",
+      tech: ["Python", "React", "PostgreSQL", "Redis", "MCP"],
+      status: "Featured",
+      githubUrl: undefined,
+      demoUrl: "https://web-teal-two-10.vercel.app/",
+    },
+    {
       title: "OceanEYE-Taxa",
       description: "eDNA Based Biodiversity Analysis - Fine-tuned transformer-based sequence model for eDNA taxonomic classification with model pruning and scaling strategies",
       tech: ["Python", "Transformers", "System Design", "DBMS"],
@@ -84,12 +100,9 @@ function ProjectsContent() {
     <div className="p-4 md:p-5">
       <div className="grid gap-4 md:grid-cols-2">
         {projects.map((project, i) => (
-          <a
+          <div
             key={i}
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block p-4 border-[3px] border-black bg-white shadow-[6px_6px_0_0_#000] hover:shadow-[8px_8px_0_0_#000] hover:translate-y-[-2px] transition-all duration-200 cursor-pointer group"
+            className="block p-4 border-[3px] border-black bg-white shadow-[6px_6px_0_0_#000] group"
           >
             <div className="flex justify-between items-start mb-2">
               <h3 className="text-lg font-black group-hover:text-blue-600 transition-colors">
@@ -97,7 +110,9 @@ function ProjectsContent() {
               </h3>
               <span
                 className={`text-xs px-2 py-1 rounded border-2 border-black font-semibold ${
-                  project.status === "Active"
+                  project.status === "Featured"
+                    ? "bg-yellow-200"
+                    : project.status === "Active"
                     ? "bg-green-200"
                     : project.status === "In Progress"
                     ? "bg-yellow-200"
@@ -122,10 +137,11 @@ function ProjectsContent() {
                 </span>
               ))}
             </div>
-            <div className="mt-3 text-xs text-gray-600 group-hover:text-blue-600 transition-colors">
-              View on GitHub →
+            <div className="mt-3 flex gap-4 text-xs font-semibold">
+              {project.githubUrl && <a className="hover:text-blue-600" href={project.githubUrl} target="_blank" rel="noopener noreferrer">View on GitHub →</a>}
+              {"demoUrl" in project && project.demoUrl && <a className="hover:text-blue-600" href={project.demoUrl} target="_blank" rel="noopener noreferrer">Live demo →</a>}
             </div>
-          </a>
+          </div>
         ))}
       </div>
     </div>
